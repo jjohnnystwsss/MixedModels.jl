@@ -347,6 +347,7 @@ function StatsAPI.fit!(
     end
     optsum.final = copy(optsum.initial)
 
+    optsum.fast = fast
     optsum.backend = backend
     optsum.optimizer = optimizer
 
@@ -791,7 +792,7 @@ LinearAlgebra.rank(m::GeneralizedLinearMixedModel) = m.LMM.feterm.rank
 
 """
     refit!(m::GeneralizedLinearMixedModel[, y::Vector];
-           fast::Bool = (length(m.θ) == length(m.optsum.final)),
+           fast::Bool = m.optsum.fast,
            nAGQ::Integer = m.optsum.nAGQ,
            kwargs...)
 
@@ -804,7 +805,7 @@ If not specified, the `fast` and `nAGQ` options from the previous fit are used.
 """
 function refit!(
     m::GeneralizedLinearMixedModel;
-    fast::Bool=(length(m.θ) == length(m.optsum.final)),
+    fast::Bool=m.optsum.fast,
     nAGQ::Integer=m.optsum.nAGQ,
     kwargs...,
 )
